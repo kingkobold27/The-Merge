@@ -18,6 +18,9 @@ def main():
 
         array = pdf.name.split("-") 
 
+        if "-" not in pdf.stem:
+            continue
+
         if saved == "":
             thingstoappend.append(str(pdf))
             saved = array[0]
@@ -40,7 +43,7 @@ def main():
         merger = PdfWriter()
         for p in thingstoappend:
             merger.append(p)
-        merger.write(path / saved)
+        merger.write(path / (saved + ".pdf"))
         saved = array[0]
         thingstoappend = []
         merger.close()
