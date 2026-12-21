@@ -8,7 +8,7 @@ def main():
 
     path = Path(filepath)
 
-    destinationpath = path.parent + "/final"
+    destinationpath = path.parent / "final"
 
     saved = ""
 
