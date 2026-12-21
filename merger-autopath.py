@@ -21,7 +21,14 @@ def main():
         array = pdf.name.split("-") 
 
         if "-" not in pdf.stem:
-            continue
+            thingstoappend.append(str(pdf))
+            merger = PdfWriter()
+            for p in thingstoappend:
+                merger.append(p)
+            merger.write(destinationpath / (saved))
+            saved = array[0]
+            thingstoappend = []
+            merger.close()
 
         if saved == "":
             thingstoappend.append(str(pdf))
