@@ -1,4 +1,4 @@
-from pypdf import PdfMerger
+from pypdf import PdfWriter
 from pathlib import Path
 
 
@@ -27,7 +27,7 @@ def main():
             saved = array[0]
 
         elif array[0] != saved:
-            merger = PdfMerger()
+            merger = PdfWriter()
             for p in thingstoappend:
                 merger.append(p)
             merger.write(saved + ".pdf")
@@ -37,7 +37,7 @@ def main():
             merger.close()
 
     else:
-        merger = PdfMerger()
+        merger = PdfWriter()
         for p in thingstoappend:
             merger.append(p)
         merger.write(saved + ".pdf")
