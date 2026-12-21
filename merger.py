@@ -30,7 +30,7 @@ def main():
             merger = PdfWriter()
             for p in thingstoappend:
                 merger.append(p)
-            merger.write(saved + ".pdf")
+            merger.write(path / (saved + ".pdf"))
             saved = array[0]
             thingstoappend = []
             thingstoappend.append(str(pdf))
@@ -40,7 +40,7 @@ def main():
         merger = PdfWriter()
         for p in thingstoappend:
             merger.append(p)
-        merger.write(saved + ".pdf")
+        merger.write(path / saved)
         saved = array[0]
         thingstoappend = []
         merger.close()
