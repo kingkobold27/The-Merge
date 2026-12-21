@@ -1,0 +1,49 @@
+from pypdf import PdfMerger
+from pathlib import Path
+
+
+def main():
+
+    filepath = input("Copy and paste filepath here: ")
+
+    path = Path(filepath)
+
+    saved = ""
+
+    array = []
+
+    thingstoappend = []
+
+    for pdf in sorted(path.iterdir()): 
+
+        array = pdf.name.split("-") 
+
+        if saved == "":
+            thingstoappend.append(str(pdf))
+            saved = array[0]
+
+        elif array[0] == saved:
+            thingstoappend.append(str(pdf))
+            saved = array[0]
+
+        elif array[0] != saved:
+            merger = PdfMerger()
+            for p in thingstoappend:
+                merger.append(p)
+            merger.write(saved + ".pdf")
+            saved = array[0]
+            thingstoappend = []
+            thingstoappend.append(str(pdf))
+            merger.close()
+
+    else:
+        merger = PdfMerger()
+        for p in thingstoappend:
+            merger.append(p)
+        merger.write(saved + ".pdf")
+        saved = array[0]
+        thingstoappend = []
+        merger.close()
+
+
+    
