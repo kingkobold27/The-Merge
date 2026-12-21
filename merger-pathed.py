@@ -1,0 +1,53 @@
+from pypdf import PdfWriter
+from pathlib import Path
+
+
+def main():
+
+    filepath = input("Copy and paste filepath here: ")
+
+    path = Path(filepath)
+
+    destinationpath = path.parent - "/final"
+
+    saved = ""
+
+    array = []
+
+    thingstoappend = []
+
+    for pdf in sorted(path.iterdir()): 
+
+        array = pdf.name.split("-") 
+
+        if saved == "":
+            thingstoappend.append(str(pdf))
+            saved = array[0]
+
+        elif array[0] == saved:
+            thingstoappend.append(str(pdf))
+            saved = array[0]
+
+        elif array[0] != saved:
+            merger = PdfWriter()
+            for p in thingstoappend:
+                merger.append(p)
+            merger.write(destinationpath / (saved + ".pdf"))
+            saved = array[0]
+            thingstoappend = []
+            thingstoappend.append(str(pdf))
+            merger.close()
+
+    else:
+        merger = PdfWriter()
+        for p in thingstoappend:
+            merger.append(p)
+        merger.write(destinationpath / saved)
+        saved = array[0]
+        thingstoappend = []
+        merger.close()
+
+
+    
+if __name__ == "__main__":
+    main()
