@@ -1,6 +1,7 @@
 from pypdf import PdfWriter
 from pathlib import Path
-
+import shutil
+import sys
 
 def main():
 
@@ -19,15 +20,9 @@ def main():
         array = pdf.name.split("-") 
 
         if "-" not in pdf.stem:
-            thingstoappend.append(str(pdf))
-            merger = PdfWriter()
-            for p in thingstoappend:
-                merger.append(p)
-            merger.write(path / (pdf))
-            thingstoappend = []
-            merger.close()
+            shutil.copy2(path / pdf, path / pdf)
 
-        if saved == "":
+        elif saved == "":
             thingstoappend.append(str(pdf))
             saved = array[0]
 
@@ -46,6 +41,9 @@ def main():
             merger.close()
 
     else:
+        if len(thingstoappend) == 0:
+            sys.exit("Nothing to Merge.")
+            
         merger = PdfWriter()
         for p in thingstoappend:
             merger.append(p)
