@@ -1,7 +1,10 @@
 # THE MERGE
 Made this for work because we didn't like how tedious it was to merge PDFs. This should speed up the process significantly.
 
-### Intended for Windows.
+*Intended for Windows*
+- This merges based on "-" in your files so make sure your files follow a convention that will not break on the "-" except on then end. Not to mention that the files need to be named the same thing up until you "-". This is how the code identifies the files as needed to be merged. 
+e.g: file_file_##-1, file_file_##-2 will merge
+
 *If used, generally use the merger-chosenpath.py or merger.py*
 
 OK have fun :)
